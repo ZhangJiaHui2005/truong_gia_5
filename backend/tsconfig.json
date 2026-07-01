@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",                          /* Phiên bản JS đầu ra */
+    "module": "NodeNext",                        /* Quản lý module hiện đại */
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",                          /* Thư mục chứa code TS */
+    "outDir": "./dist",                          /* Thư mục chứa code JS sau khi build */
+    "esModuleInterop": true,                     /* Hỗ trợ import CommonJS sang ESM */
+    "forceConsistentCasingInFileNames": true,    /* Kiểm tra hoa thường trong tên file */
+    "strict": true,                              /* Bật kiểm tra kiểu nghiêm ngặt */
+    "skipLibCheck": true                         /* Bỏ qua kiểm tra các file định nghĩa của thư viện */
+  },
+  "include": ["src/**/*"]                        /* Chỉ biên dịch code trong thư mục src */
+}
