@@ -1,13 +1,11 @@
 import { For } from "solid-js";
-import { A } from "@solidjs/router";
+import { A, useNavigate } from "@solidjs/router";
 import {
   LayoutDashboard,
   Tags,
   UtensilsCrossed,
   Users,
-  ChevronsUpDown,
   LogOut,
-  Settings,
 } from "lucide-solid";
 import {
   Sidebar,
@@ -21,13 +19,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "./ui/sidebar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
+import { Button } from "./ui/button";
 
 const items = [
   {
@@ -53,6 +45,21 @@ const items = [
 ];
 
 export function AdminSidebar() {
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    try {
+      await fetch("/api/admin/users/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch (error) {
+      console.error("Error occurred while logging out:", error);
+    } finally {
+      navigate("/admin/login");
+    }
+  }
+
   return (
     <Sidebar collapsible="icon">
       {/* --- Header / branding, like "Acme Inc" in the shadcn demo --- */}
@@ -97,35 +104,10 @@ export function AdminSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <DropdownMenu placement="top">
-              <DropdownMenuTrigger as={SidebarMenuButton} size="lg">
-                <div class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-accent">
-                  <span class="text-xs font-medium">TG</span>
-                </div>
-                <div class="flex flex-col gap-0.5 leading-none text-left">
-                  <span class="font-medium">Truong Gia</span>
-                  <span class="text-xs text-muted-foreground">
-                    admin@example.com
-                  </span>
-                </div>
-                <ChevronsUpDown class="ml-auto size-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent class="w-[--kb-popper-anchor-width]">
-                <DropdownMenuItem as={A} href="/admin/settings">
-                  <Settings class="mr-2 size-4" />
-                  Settings
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onSelect={() => {
-                    // TODO: wire up your real logout logic
-                  }}
-                >
-                  <LogOut class="mr-2 size-4" />
-                  Log out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <SidebarMenuButton class="w-full flex justify-start hover:text-red-500 hover:bg-red-100" onClick={handleLogout}>
+              <LogOut class="size-4" />
+              <span>Logout</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

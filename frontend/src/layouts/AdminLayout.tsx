@@ -7,7 +7,7 @@ export default function AdminLayout(props: ParentProps) {
         <SidebarProvider>
             <AdminSidebar />
 
-            <main>
+            <main class="w-full">
                 <SidebarTrigger />
                 <div class="px-10 py-10 md:px-20">
                     {props.children}
