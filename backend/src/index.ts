@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import express, { Express } from "express";
 import { connectDB } from "./config/db";
 import AdminUserRoutes from "./routes/admin/AdminUserRoutes";
+import AdminCategoryRoutes from "./routes/admin/AdminCategoryRoutes";
 import cookieParser from "cookie-parser";
 
 dotenv.config();
@@ -15,6 +16,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/admin/users", AdminUserRoutes);
+app.use("/api/admin/categories", AdminCategoryRoutes);
 
 connectDB().then(() => {
   app.listen(port, () => {

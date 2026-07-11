@@ -5,6 +5,7 @@ import DashboardPage from './pages/admin/Dashboard'
 import LoginPage from './pages/admin/auth/Login'
 import AdminGuard from './components/AdminGuard'
 import UsersPage from './pages/admin/users/Users'
+import CategoriesPage from './pages/admin/categories/Categories'
 
 function App() {
   return (
@@ -25,6 +26,14 @@ function App() {
         component={() => (
           <AdminGuard>
             <UsersPage />
+          </AdminGuard>
+        )}
+      />
+      <Route
+        path={"/admin/category"}
+        component={() => (
+          <AdminGuard>
+            <CategoriesPage />
           </AdminGuard>
         )}
       />
