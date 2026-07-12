@@ -1,7 +1,15 @@
 /* @refresh reload */
-import { render } from 'solid-js/web'
-import App from './App.tsx'
+import { render } from "solid-js/web";
+import App from "./App.tsx";
+import { Toaster } from "./components/ui/toast.tsx";
 
-const root = document.getElementById('root')
+const root = document.getElementById("root");
 
-render(() => <App />, root!)
+render(() => {
+  return (
+    <>
+      <App />
+      <Toaster />
+    </>
+  );
+}, root!);

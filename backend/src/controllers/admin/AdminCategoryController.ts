@@ -57,3 +57,27 @@ export const getAllCategories = async (req: Request, res: Response) => {
     return res.status(500).json({ message: "Lỗi server, vui lòng thử lại" });
   }
 };
+
+// [DELETE] /admin/categories/:id - Xóa danh mục
+export const deleteCategory = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+
+    // req.params can be string or string[] depending on how routes are defined
+    const idStr = Array.isArray(id) ? id[0] : id;
+
+    if (!mongoose.Types.ObjectId.isValid(idStr)) {
+      return res.status(400).json({ message: "ID danh mục không hợp lệ" });
+    }
+
+    const deletedCategory = await Category.findByIdAndDelete(idStr);
+    if (!deletedCategory) {
+      return res.status(404).json({ message: "Không tìm thấy danh mục" });
+    }
+
+    return res.status(200).json({ message: "Xóa danh mục thành công" });
+  } catch (error) {
+    console.error("deleteCategory error:", error);
+    return res.status(500).json({ message: "Lỗi server, vui lòng thử lại" });
+  }
+}

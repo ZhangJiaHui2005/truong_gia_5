@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { createEffect, createSignal, For, onMount, Show } from "solid-js";
 import { A, useNavigate } from "@solidjs/router";
 import {
   LayoutDashboard,
@@ -6,6 +6,8 @@ import {
   UtensilsCrossed,
   Users,
   LogOut,
+  Moon,
+  Sun,
 } from "lucide-solid";
 import {
   Sidebar,
@@ -32,6 +34,11 @@ const items = [
     icon: Tags,
   },
   {
+    title: "Topping",
+    url: "/admin/topping",
+    icon: Tags,
+  },
+  {
     title: "Dish",
     url: "/admin/dish",
     icon: UtensilsCrossed,
@@ -45,6 +52,25 @@ const items = [
 
 export function AdminSidebar() {
   const navigate = useNavigate();
+  const [isDark, setIsDark] = createSignal(false);
+
+  const applyTheme = (dark: boolean) => {
+    setIsDark(dark);
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.setAttribute("data-kb-theme", dark ? "dark" : "light");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  };
+
+  onMount(() => {
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme ? savedTheme === "dark" : prefersDark);
+  });
+
+  createEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark());
+    document.documentElement.setAttribute("data-kb-theme", isDark() ? "dark" : "light");
+  });
 
   async function handleLogout() {
     try {
@@ -102,6 +128,17 @@ export function AdminSidebar() {
       {/* --- Footer with user dropdown, like "shadcn / m@example.com" --- */}
       <SidebarFooter>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton class="w-full justify-between" onClick={() => applyTheme(!isDark())}>
+              <div class="flex items-center gap-2">
+                <Show when={isDark()} fallback={<Sun class="size-4" />}>
+                  <Moon class="size-4" />
+                </Show>
+                <span>{isDark() ? "Dark mode" : "Light mode"}</span>
+              </div>
+              <span class="text-xs text-muted-foreground">{isDark() ? "On" : "Off"}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton class="w-full flex justify-start hover:text-red-500 hover:bg-red-100" onClick={handleLogout}>
               <LogOut class="size-4" />
